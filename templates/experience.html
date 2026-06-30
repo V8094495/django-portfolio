@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Professional Experience</h2>
+
+{% for experience in experiences %}
+
+    <div>
+        <h3>{{ experience.job_title }}</h3>
+
+        <p><strong>Company:</strong> {{ experience.company }}</p>
+
+        <p>
+            <strong>Dates:</strong>
+            {{ experience.start_date }} - {{ experience.end_date }}
+        </p>
+
+        <p><strong>Responsibilities:</strong></p>
+        <p>{{ experience.responsibilities }}</p>
+
+        <p><strong>Achievements:</strong></p>
+        <p>{{ experience.achievements }}</p>
+
+        <p><strong>Technologies:</strong></p>
+        <p>{{ experience.technologies }}</p>
+    </div>
+
+    <hr>
+
+{% endfor %}
+
+{% endblock %}
