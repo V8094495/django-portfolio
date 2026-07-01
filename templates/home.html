@@ -1,23 +1,52 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Kamran Falaki Portfolio</title>
-</head>
-<body>
-    <h1>Kamran Falaki</h1>
-    <h2>AI & Software Solutions Engineer</h2>
+{% extends "base.html" %}
 
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about/">About</a>
-        <a href="/skills/">Skills</a>
-        <a href="/cv/">CV</a>
-        <a href="/experience/">Professional Experience</a>
-    </nav>
+{% block content %}
 
-    <p>
-        Welcome to my portfolio website. I am learning Django while building
-        a professional online portfolio for Python, backend and AI roles.
-    </p>
-</body>
-</html>
+<section class="hero">
+
+    <section class="section">
+
+    <h2>Professional Summary</h2>
+<section class="section">
+
+    <h2>Tech Stack</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Python</h3>
+            <p>Backend programming and automation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Django</h3>
+            <p>Building dynamic web applications using the Model-View-Template (MVT) architecture.</p>
+        </div>
+
+        <div class="card">
+            <h3>SQL</h3>
+            <p>Database design, queries and data management.</p>
+        </div>
+
+    </div>
+
+</section>
+
+    <div class="card">
+
+        <p>
+            Computer Science graduate with a 2:1 from Teesside University and
+            experience in software implementation, backend development and SQL.
+        </p>
+
+        <p>
+            Passionate about Python, Django and Artificial Intelligence, with a
+            focus on building reliable backend applications and solving real-world
+            problems.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -2,32 +2,42 @@
 
 {% block content %}
 
-<h2>Projects</h2>
+<section class="section">
+    <h2>Projects</h2>
 
-{% for project in projects %}
+    <div class="card-grid">
+        {% for project in projects %}
+            <div class="card">
+                <h3>{{ project.title }}</h3>
 
-    <div>
-        <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
 
-        <p>{{ project.description }}</p>
+                <p>
+                    <strong>Technologies:</strong>
+                    {{ project.technologies }}
+                </p>
 
-        <p><strong>Technologies:</strong> {{ project.technologies }}</p>
+                {% if project.completed_date %}
+                    <p>
+                        <strong>Completed:</strong>
+                        {{ project.completed_date }}
+                    </p>
+                {% endif %}
 
-        {% if project.completed_date %}
-            <p><strong>Completed:</strong> {{ project.completed_date }}</p>
-        {% endif %}
+                {% if project.github_url %}
+                    <a class="btn primary" href="{{ project.github_url }}" target="_blank">
+                        GitHub
+                    </a>
+                {% endif %}
 
-        {% if project.github_url %}
-            <p><a href="{{ project.github_url }}">GitHub</a></p>
-        {% endif %}
-
-        {% if project.live_demo_url %}
-            <p><a href="{{ project.live_demo_url }}">Live Demo</a></p>
-        {% endif %}
+                {% if project.live_demo_url %}
+                    <a class="btn secondary" href="{{ project.live_demo_url }}" target="_blank">
+                        Live Demo
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
     </div>
-
-    <hr>
-
-{% endfor %}
+</section>
 
 {% endblock %}

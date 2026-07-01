@@ -2,16 +2,28 @@
 
 {% block content %}
 
-<h2>Technical Skills</h2>
+<section class="section">
 
-<ul>
-    {% for skill in skills %}
-        <li>
-            <strong>{{ skill.name }}</strong>
-            - {{ skill.category }}
-            ({{ skill.level }})
-        </li>
-    {% endfor %}
-</ul>
+    <h2>Technical Skills</h2>
+
+    <div class="card-grid">
+
+        {% for skill in skills %}
+
+            <div class="card">
+
+                <h3>{{ skill.name }}</h3>
+
+                <p><strong>Category:</strong> {{ skill.category }}</p>
+
+                <p><strong>Level:</strong> {{ skill.level }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}
