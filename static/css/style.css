@@ -72,6 +72,31 @@ main {
     text-align: center;
 }
 
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-text-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex: 0 0 320px;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #38bdf8;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
 .intro {
     color: #38bdf8;
     font-size: 20px;

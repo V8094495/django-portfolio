@@ -1,41 +1,49 @@
 {% extends "base.html" %}
 
+{% load static %}
+
 {% block content %}
 
 <section class="hero">
-    <p class="intro">Hi, I'm</p>
 
-    <h1>Kamran Falaki</h1>
+    <div class="hero-content">
 
-    <h2>Python Backend Developer | AI Enthusiast</h2>
+        <div class="hero-text-content">
 
-    <p class="hero-text">
-        I build reliable backend applications using Python, Django and SQL.
-        I'm passionate about backend development, clean software design and
-        expanding my knowledge of Artificial Intelligence and automation.
-    </p>
+            <p class="intro">Hi, I'm</p>
 
-    <div class="hero-buttons">
-        <a class="btn primary" href="{% url 'projects' %}">View Projects</a>
-        <a class="btn secondary" href="{% url 'contact' %}">Contact Me</a>
+            <h1>Kamran Falaki</h1>
+
+            <h2>Python Backend Developer</h2>
+
+            <p class="hero-text">
+                Computer Science graduate with commercial experience in software
+                implementation and backend development. Passionate about Python,
+                Django, SQL and Artificial Intelligence, with a focus on building
+                reliable backend applications.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="btn primary" href="{% url 'projects' %}">
+                    View Projects
+                </a>
+
+                <a class="btn secondary" href="{% static 'files/Kamran_Falaki_CV.pdf' %}" download>
+                    Download CV
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="{% static 'images/profile.jpg' %}"
+                 alt="Kamran Falaki">
+
+        </div>
+
     </div>
-</section>
 
-<section class="section">
-    <h2>Professional Summary</h2>
-
-    <div class="card">
-        <p>
-            Computer Science graduate with a 2:1 from Teesside University and
-            experience in software implementation, backend development and SQL.
-        </p>
-
-        <p>
-            Passionate about Python, Django and Artificial Intelligence, with a
-            focus on building reliable backend applications and solving real-world
-            problems.
-        </p>
-    </div>
 </section>
 
 <section class="section">
