@@ -2,6 +2,7 @@
 
 from django.db import models
 
+#Skills
 
 class Skill(models.Model):
     name = models.CharField(max_length=100)
@@ -11,6 +12,8 @@ class Skill(models.Model):
 
     def __str__(self):
         return self.name
+
+#Experinces
 
 class Experience(models.Model):
     company = models.CharField(max_length=100)
@@ -24,6 +27,8 @@ class Experience(models.Model):
     def __str__(self):
         return f"{self.job_title} at {self.company}"
 
+#Project
+
 class Project(models.Model):
     title = models.CharField(max_length=150)
     description = models.TextField()
@@ -35,3 +40,14 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+#Contact Message
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name

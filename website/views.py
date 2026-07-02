@@ -1,16 +1,47 @@
 from django.shortcuts import render
 
-from .models import Skill, Experience, Project
+from .models import Skill, Experience, Project,ContactMessage
+from .forms import ContactForm
+
+#Home
 
 def home(request):
-    return render(request, "home.html")
+    featured_projects = Project.objects.all()[:3]
 
+    return render(request, "home.html", {
+        "featured_projects": featured_projects,
+    })
 
 def about(request):
     return render(request, "about.html")
 
+#Request
+
 def contact(request):
-    return render(request, "contact.html")
+
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+
+        if form.is_valid():
+            ContactMessage.objects.create(
+                name=form.cleaned_data["name"],
+                email=form.cleaned_data["email"],
+                message=form.cleaned_data["message"]
+            )
+
+            return render(request, "contact.html", {
+                "form": ContactForm(),
+                "success": True
+            })
+
+    else:
+        form = ContactForm()
+
+    return render(request, "contact.html", {
+        "form": form
+    })
+
+#Skills
 
 def skills(request):
     skills = Skill.objects.all()
@@ -20,6 +51,8 @@ def skills(request):
 
   })
 
+#Experience
+
 def experience(request):
     experiences = Experience.objects.all()
 
@@ -27,12 +60,16 @@ def experience(request):
         "experiences": experiences
     })
 
+#Project
+
 def projects(request):
     projects = Project.objects.all()
 
     return render(request, "projects.html", {
         "projects": projects
     })
+
+#Assistant 
 
 def assistant(request):
     answer = ""
